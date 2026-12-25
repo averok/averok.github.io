@@ -1,0 +1,6 @@
+{{ define "main" }}
+  <h1 class="heading">{{ .Title }}</h1>
+  <div class="box terms">
+    {{ range .Data.Terms.Alphabetical }}<a class="button" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} ({{ .Count }})</a>{{ end }}
+  </div>
+{{ end }}

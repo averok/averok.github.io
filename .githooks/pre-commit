@@ -1,0 +1,14 @@
+#!/bin/sh
+# El repositorio es público: no deja guardar fotos con coordenadas GPS.
+# Activar en cada copia con: git config core.hooksPath .githooks
+git diff --cached --name-only --diff-filter=AM | grep -iE '\.(jpe?g|png|webp|tiff?|hei[cf])$' | {
+  bad=0
+  while IFS= read -r f; do
+    if [ -n "$(magick identify -format '%[EXIF:GPSLatitude]' "$f" 2>/dev/null)" ]; then
+      echo "Tiene ubicación GPS: $f"
+      bad=1
+    fi
+  done
+  [ "$bad" = 0 ] || echo "Quítala con: magick FOTO -auto-orient -strip FOTO"
+  exit "$bad"
+}

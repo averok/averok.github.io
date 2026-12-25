@@ -1,0 +1,9 @@
+<header class="site-header">
+  <a class="logo" href="{{ site.Home.RelPermalink }}">&gt; {{ if .IsHome }}~{{ else }}{{ site.Params.logo | default site.Title }}{{ end }}</a>
+  <nav>
+    {{ $page := . }}
+    {{ range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+</header>

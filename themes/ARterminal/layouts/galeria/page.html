@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <h1 class="heading">{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <div class="grid">
+    {{ range (.Resources.ByType "image") }}
+      {{ $full := partial "photo.html" (dict "image" . "spec" "fit 1800x1800 webp q85") }}
+      {{ $caption := cond (eq .Title .Name) (path.BaseName .Name | replaceRE "^[0-9]+-" "" | replaceRE "[-_]" " ") .Title }}
+      <a class="box card" href="{{ $full.RelPermalink }}" data-lightbox data-caption="{{ $caption }}">
+        {{ partial "thumb.html" (dict "image" . "alt" $caption) }}
+        <span class="card-title">{{ $caption }}</span>
+      </a>
+    {{ end }}
+  </div>
+
+  <dialog class="lightbox box">
+    <img alt="">
+    <div class="pagination">
+      <button class="button" data-step="-1">← anterior</button>
+      <span class="caption"></span>
+      <button class="button" data-step="1">siguiente →</button>
+    </div>
+    <button class="button close">cerrar [esc]</button>
+  </dialog>
+  {{ with resources.Get "js/lightbox.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
+{{ end }}

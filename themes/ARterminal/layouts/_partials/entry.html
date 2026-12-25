@@ -1,0 +1,13 @@
+<article class="box">
+  <h2 class="box-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <div class="entry">
+    <div class="entry-text">
+      {{ partial "meta.html" . }}
+      <p>{{ .Description | default (.Summary | plainify | htmlUnescape | truncate 220) }}</p>
+      <a class="button" href="{{ .RelPermalink }}">leer más →</a>
+    </div>
+    {{ with partial "entry-image.html" . }}
+      <a class="entry-image" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . }}" width="240" height="180" alt="" loading="lazy"></a>
+    {{ end }}
+  </div>
+</article>

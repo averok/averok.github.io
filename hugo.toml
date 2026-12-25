@@ -1,0 +1,37 @@
+baseURL = 'https://averok.github.io/'
+locale = 'es-ES'
+defaultContentLanguage = 'es'
+title = 'averok'
+theme = "ARterminal"
+capitalizeListTitles = false
+
+# los originales de las carpetas no se publican: solo las copias procesadas
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+
+[pagination]
+  pagerSize = 5
+
+[params]
+  author = 'averok'
+  description = 'Web de averok'
+  logo = 'averok'
+  # accent = '#ffb000'
+
+[[menus.main]]
+  name = 'entradas'
+  pageRef = '/posts'
+  weight = 1
+[[menus.main]]
+  name = 'galería'
+  pageRef = '/galeria'
+  weight = 2
+[[menus.main]]
+  name = 'etiquetas'
+  pageRef = '/tags'
+  weight = 3
+[[menus.main]]
+  name = 'sobre mí'
+  pageRef = '/sobre'
+  weight = 4

@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <h1 class="heading">{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ $pag := .Paginate .RegularPages }}
+  {{ range $pag.Pages }}{{ partial "entry.html" . }}{{ end }}
+  {{ partial "pagination.html" . }}
+{{ end }}

@@ -1,0 +1,8 @@
+{{/* Toda foto que se publica pasa por aquí: se endereza según la cámara, se
+     redimensiona según "spec" y se vuelve a codificar sin metadatos (GPS incluido).
+     Recibe "image" y "spec", p. ej. "fit 1800x1800 webp q85". */}}
+{{ $out := .image }}
+{{ if in (slice "jpeg" "png" "webp" "tiff" "bmp") .image.MediaType.SubType }}
+  {{ $out = .image.Filter images.AutoOrient (images.Process .spec) }}
+{{ end }}
+{{ return $out }}

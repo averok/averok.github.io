@@ -1,0 +1,39 @@
+{{/* Portada tipo Telescope: buscador, resultados y vista previa. */}}
+{{ $items := where site.RegularPages "Section" "posts" }}
+
+<div class="picker">
+  <div class="box picker-results">
+    <h2 class="box-title">Entradas</h2>
+    <div class="picker-prompt">
+      <label><span aria-hidden="true">&gt;</span>
+        <input type="search" placeholder="pulsa / para buscar" aria-label="Buscar" autocomplete="off" spellcheck="false"></label>
+      <span class="count">{{ len $items }}/{{ len $items }}</span>
+    </div>
+    <ul>
+      {{ range $i, $p := $items }}
+        <li data-title="{{ .Title }} {{ delimit (.Params.tags | default slice) " " }}" data-text="{{ .Plain }}">
+          <a href="{{ .RelPermalink }}"{{ if eq $i 0 }} class="selected"{{ end }}>
+            <span class="kind">{{ .Date.Format "01-02" }}</span>
+            {{ .Title }}
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+    <p class="empty"{{ if $items }} hidden{{ end }}>{{ if $items }}Sin resultados.{{ else }}Todavía no hay entradas.{{ end }}</p>
+  </div>
+
+  <div class="box picker-preview">
+    <h2 class="box-title">Vista previa</h2>
+    {{ range $i, $p := $items }}
+      <section{{ if ne $i 0 }} hidden{{ end }}>
+        <p class="preview-title">{{ .Title }}</p>
+        {{ partial "meta.html" . }}
+        {{ with partial "entry-image.html" (dict "page" . "size" "720x540" "fit" true) }}<img class="preview-image" src="{{ . }}" alt="" loading="lazy">{{ end }}
+        <p class="preview-summary">{{ .Description | default (.Summary | plainify | htmlUnescape | truncate 280) }}</p>
+        <a class="button" href="{{ .RelPermalink }}">leer más →</a>
+      </section>
+    {{ end }}
+  </div>
+</div>
+{{ partial "strip.html" . }}
+{{ with resources.Get "js/picker.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}

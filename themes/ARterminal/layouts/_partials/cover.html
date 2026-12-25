@@ -1,0 +1,20 @@
+{{/* Portada dentro de la entrada: la de `image` o la de la carpeta, salvo que
+     el texto ya la incluya (para no repetirla). */}}
+{{ $images := .Resources.ByType "image" }}
+{{ $res := or ($images.GetMatch "cover.*") (index $images 0) }}
+{{ $src := "" }}
+{{ with .Params.image }}
+  {{ $res = $.Resources.GetMatch . }}
+  {{ if not $res }}{{ $src = . }}{{ end }}
+{{ end }}
+{{ $name := $src }}
+{{ with $res }}
+  {{ $name = .Name }}
+  {{ $src = (partial "photo.html" (dict "image" . "spec" "fit 1800x1800 webp q85")).RelPermalink }}
+{{ end }}
+{{ with $src }}
+  {{/* se mira el Markdown: en el HTML las fotos ya tienen otro nombre */}}
+  {{ if not (strings.Contains $.RawContent (path.Base $name)) }}
+    <img class="cover" src="{{ . }}" alt="">
+  {{ end }}
+{{ end }}

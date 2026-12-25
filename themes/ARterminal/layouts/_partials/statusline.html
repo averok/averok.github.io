@@ -1,0 +1,7 @@
+<div class="statusline">
+  <span class="mode">NORMAL</span>
+  <span class="file">{{ with .File }}content/{{ .Path }}{{ else }}~{{ .RelPermalink }}{{ end }}</span>
+  <span class="keys">j/k: mover · enter: abrir</span>
+  <span class="pos">Top</span>
+</div>
+{{ with resources.Get "js/tui.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}

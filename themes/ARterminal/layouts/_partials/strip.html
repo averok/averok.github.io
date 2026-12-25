@@ -1,0 +1,19 @@
+{{/* Tira con las últimas fotos, del álbum más reciente al más antiguo. */}}
+{{ with site.GetPage "/galeria" }}
+  {{ $shots := slice }}
+  {{ range .Pages.ByDate.Reverse }}
+    {{ $album := . }}
+    {{ range .Resources.ByType "image" }}{{ $shots = $shots | append (dict "image" . "album" $album) }}{{ end }}
+  {{ end }}
+  {{ if $shots }}
+  <h2 class="heading">últimas fotos</h2>
+  <div class="strip">
+    {{ range first 6 $shots }}
+      <a href="{{ .album.RelPermalink }}" title="{{ .album.Title }}">
+        {{ partial "thumb.html" (dict "image" .image "alt" .album.Title "width" 150 "height" 150) }}
+      </a>
+    {{ end }}
+  </div>
+  <a class="button" href="{{ .RelPermalink }}">ver la galería →</a>
+  {{ end }}
+{{ end }}

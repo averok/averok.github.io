@@ -1,0 +1,44 @@
+{{/* Imagen de la vista previa, por este orden: `image` en el front matter,
+     un fichero cover.* o la primera imagen de la carpeta de la entrada,
+     o la primera imagen que aparezca en el texto. */}}
+{{/* Recibe la página, o un dict con "page", "size" y, para no recortar, "fit". */}}
+{{ $page := . }}
+{{ $size := "480x360" }}
+{{ $fit := false }}
+{{ if reflect.IsMap . }}{{ $page = .page }}{{ $size = .size }}{{ $fit = .fit }}{{ end }}
+{{ $src := "" }}
+{{ $res := false }}
+{{ with $page }}
+{{ with .Params.image }}
+  {{ $res = $page.Resources.GetMatch . }}
+  {{ if not $res }}{{ $src = . }}{{ end }}
+{{ else }}
+  {{ $images := .Resources.ByType "image" }}
+  {{ with or ($images.GetMatch "cover.*") (index $images 0) }}
+    {{ $res = . }}
+  {{ else }}
+    {{ with findRESubmatch `<img[^>]+src="([^"]+)"` .Content 1 }}{{ $src = index . 0 1 | htmlUnescape }}{{ end }}
+  {{ end }}
+{{ end }}
+{{/* Las rutas a assets/ o static/ se convierten en recurso para poder reducirlas. */}}
+{{ if and (not $res) $src }}
+  {{ $path := strings.TrimPrefix "/" $src }}
+  {{ $res = resources.Get $path }}
+  {{ $file := path.Join "static" $path }}
+  {{ if and (not $res) (fileExists $file) }}
+    {{ $res = resources.FromString (path.Join "vista-previa" $path) (readFile $file) }}
+  {{ end }}
+{{ end }}
+{{ if $res }}
+  {{ if in (slice "jpeg" "png" "webp" "gif" "bmp" "tiff") $res.MediaType.SubType }}
+    {{ if $fit }}
+      {{ $src = (partial "photo.html" (dict "image" $res "spec" (printf "fit %s webp q82" $size))).RelPermalink }}
+    {{ else }}
+      {{ $src = (partial "photo.html" (dict "image" $res "spec" (printf "fill %s Smart webp q82" $size))).RelPermalink }}
+    {{ end }}
+  {{ else }}
+    {{ $src = $res.RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ end }}
+{{ return $src }}

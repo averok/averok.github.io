@@ -1,0 +1,6 @@
+{{/* Miniatura recortada, al doble de resolución para pantallas densas.
+     Recibe "image", "alt" y, si no sirven 360x270, "width" y "height". */}}
+{{ $w := .width | default 360 }}
+{{ $h := .height | default 270 }}
+{{ $t := partial "photo.html" (dict "image" .image "spec" (printf "fill %dx%d Smart webp q82" (mul $w 2) (mul $h 2))) }}
+<span class="thumb"><img src="{{ $t.RelPermalink }}" width="{{ $w }}" height="{{ $h }}" alt="{{ .alt }}" loading="lazy"></span>

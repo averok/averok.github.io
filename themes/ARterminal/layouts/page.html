@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <article class="box prose">
+    <h1 class="box-title">{{ .Title }}</h1>
+    {{ if eq .Section "posts" }}
+      {{ partial "meta.html" . }}
+      {{ partial "cover.html" . }}
+    {{ end }}
+    {{ .Content }}
+  </article>
+  {{ if eq .Section "posts" }}
+  <nav class="pagination">
+    <span>{{ with .PrevInSection }}<a class="button" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
+    <span>{{ with .NextInSection }}<a class="button" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>
+  </nav>
+  {{ end }}
+{{ end }}

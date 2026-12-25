@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  {{ with or .Description site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+  {{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+  {{ with site.Params.accent }}<style>:root{--accent:{{ . | safeCSS }}}</style>{{ end }}
+  {{ partial "head-extra.html" . }}
+</head>
+<body>
+  <div class="wrap">
+    {{ partial "header.html" . }}
+    <main>{{ block "main" . }}{{ end }}</main>
+  </div>
+  {{ partial "statusline.html" . }}
+</body>
+</html>

@@ -1,0 +1,9 @@
+{{- $src := .Destination -}}
+{{- $url := urls.Parse .Destination -}}
+{{- if not $url.IsAbs -}}
+  {{- with .PageInner.Resources.Get (strings.TrimPrefix "./" $url.Path) -}}
+    {{- $src = (partial "photo.html" (dict "image" . "spec" "fit 1800x1800 webp q85")).RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
+{{- /* sin salto de línea final */ -}}
