@@ -1,7 +1,7 @@
 {{- $src := .Destination -}}
 {{- $url := urls.Parse .Destination -}}
 {{- if not $url.IsAbs -}}
-  {{- with .PageInner.Resources.Get (strings.TrimPrefix "./" $url.Path) -}}
+  {{- with partial "find-image.html" (dict "page" .PageInner "path" $url.Path) -}}
     {{- $src = (partial "photo.html" (dict "image" . "spec" "fit 1800x1800 webp q85")).RelPermalink -}}
   {{- end -}}
 {{- end -}}

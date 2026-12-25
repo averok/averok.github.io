@@ -1,7 +1,8 @@
-{{ $images := .Resources.ByType "image" }}
+{{ $images := partial "images.html" . }}
 <a class="box card" href="{{ .RelPermalink }}">
-  {{ with or ($images.GetMatch "cover.*") (index $images 0) }}
-    {{ partial "thumb.html" (dict "image" . "alt" "") }}
+  {{ with or (.Resources.GetMatch "cover.*") (first 1 $images) }}
+    {{ $cover := . }}{{ if reflect.IsSlice . }}{{ $cover = index . 0 }}{{ end }}
+    {{ partial "thumb.html" (dict "image" $cover "alt" "") }}
   {{ end }}
   <span class="card-title">{{ .Title }}</span>
   <span class="meta">{{ len $images }} fotos</span>

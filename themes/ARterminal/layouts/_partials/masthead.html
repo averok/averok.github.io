@@ -3,7 +3,7 @@
 {{ $albums := slice }}
 {{ with site.GetPage "/galeria" }}{{ $albums = .Pages }}{{ end }}
 {{ $photos := 0 }}
-{{ range $albums }}{{ $photos = add $photos (len (.Resources.ByType "image")) }}{{ end }}
+{{ range $albums }}{{ $photos = add $photos (len (partial "images.html" .)) }}{{ end }}
 <section class="masthead">
   <div class="brand">
     <h1 class="wordmark">{{ site.Title }}</h1>

@@ -1,0 +1,62 @@
+# Configuración de Pages CMS (https://app.pagescms.org)
+media:
+  input: assets/fotos
+  output: /fotos
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    merge: true # no borra campos que el formulario no muestre
+
+content:
+  - name: entradas
+    label: Entradas
+    type: collection
+    path: content/posts
+    filename: '{primary}.md'
+    exclude: [_index.md]
+    view:
+      fields: [title, date, draft]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: date, label: Fecha, type: date, required: true }
+      - { name: draft, label: "Borrador (no sale en la web)", type: boolean, default: false }
+      - { name: description, label: Resumen, type: string }
+      - { name: tags, label: Etiquetas, type: string, list: true }
+      - { name: image, label: Foto de portada, type: image }
+      - { name: body, label: Texto, type: rich-text }
+
+  - name: galeria
+    label: Galería
+    type: collection
+    path: content/galeria
+    filename: '{primary}.md'
+    exclude: [_index.md]
+    view:
+      fields: [title, date]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Nombre del álbum, type: string, required: true }
+      - { name: date, label: Fecha, type: date, required: true }
+      - { name: fotos, label: Fotos, type: image, list: true }
+      - { name: body, label: Descripción, type: rich-text }
+
+  - name: inicio
+    label: Portada
+    type: file
+    path: content/_index.md
+    fields:
+      - { name: title, label: Título, type: string }
+      - { name: body, label: Presentación, type: rich-text }
+
+  - name: sobre
+    label: Sobre mí
+    type: file
+    path: content/sobre.md
+    fields:
+      - { name: title, label: Título, type: string }
+      - { name: body, label: Texto, type: rich-text }

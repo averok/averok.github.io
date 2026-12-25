@@ -4,7 +4,7 @@
 {{ $res := or ($images.GetMatch "cover.*") (index $images 0) }}
 {{ $src := "" }}
 {{ with .Params.image }}
-  {{ $res = $.Resources.GetMatch . }}
+  {{ $res = partial "find-image.html" (dict "page" $ "path" .) }}
   {{ if not $res }}{{ $src = . }}{{ end }}
 {{ end }}
 {{ $name := $src }}

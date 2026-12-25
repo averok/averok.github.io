@@ -1,6 +1,8 @@
 baseURL = 'https://averok.github.io/'
 locale = 'es-ES'
 defaultContentLanguage = 'es'
+# las fechas sin hora son de la medianoche de aquí, no de UTC
+timeZone = 'Europe/Madrid'
 title = 'averok'
 theme = "ARterminal"
 capitalizeListTitles = false

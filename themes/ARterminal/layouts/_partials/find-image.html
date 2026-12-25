@@ -1,0 +1,6 @@
+{{/* Busca una foto en la carpeta de la página y, si no, en assets/ (ahí las
+     deja el CMS). Recibe "page" y "path"; devuelve el recurso o false. */}}
+{{ $res := .page.Resources.Get (strings.TrimPrefix "./" .path) }}
+{{ if not $res }}{{ $res = resources.Get (strings.TrimPrefix "/" .path) }}{{ end }}
+{{ if not $res }}{{ $res = false }}{{ end }}
+{{ return $res }}

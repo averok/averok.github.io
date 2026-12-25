@@ -10,7 +10,7 @@
 {{ $res := false }}
 {{ with $page }}
 {{ with .Params.image }}
-  {{ $res = $page.Resources.GetMatch . }}
+  {{ $res = partial "find-image.html" (dict "page" $page "path" .) }}
   {{ if not $res }}{{ $src = . }}{{ end }}
 {{ else }}
   {{ $images := .Resources.ByType "image" }}

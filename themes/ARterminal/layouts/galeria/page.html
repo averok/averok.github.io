@@ -2,7 +2,7 @@
   <h1 class="heading">{{ .Title }}</h1>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   <div class="grid">
-    {{ range (.Resources.ByType "image") }}
+    {{ range partial "images.html" . }}
       {{ $full := partial "photo.html" (dict "image" . "spec" "fit 1800x1800 webp q85") }}
       {{ $caption := cond (eq .Title .Name) (path.BaseName .Name | replaceRE "^[0-9]+-" "" | replaceRE "[-_]" " ") .Title }}
       <a class="box card" href="{{ $full.RelPermalink }}" data-lightbox data-caption="{{ $caption }}">

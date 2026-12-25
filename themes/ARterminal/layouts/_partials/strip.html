@@ -3,7 +3,7 @@
   {{ $shots := slice }}
   {{ range .Pages.ByDate.Reverse }}
     {{ $album := . }}
-    {{ range .Resources.ByType "image" }}{{ $shots = $shots | append (dict "image" . "album" $album) }}{{ end }}
+    {{ range partial "images.html" . }}{{ $shots = $shots | append (dict "image" . "album" $album) }}{{ end }}
   {{ end }}
   {{ if $shots }}
   <h2 class="heading">últimas fotos</h2>

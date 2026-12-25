@@ -1,0 +1,9 @@
+{{/* Fotos de una página: las de su carpeta más las listadas en `fotos`. */}}
+{{ $page := . }}
+{{ $all := slice }}
+{{ range .Resources.ByType "image" }}{{ $all = $all | append . }}{{ end }}
+{{ range .Params.fotos }}
+  {{ with partial "find-image.html" (dict "page" $page "path" .) }}{{ $all = $all | append . }}
+  {{ else }}{{ warnf "%s: no encuentro la foto %q" $page.Path . }}{{ end }}
+{{ end }}
+{{ return $all }}
